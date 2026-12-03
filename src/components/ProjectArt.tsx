@@ -2,8 +2,83 @@
  * Drawn artwork for hardware projects that have no screenshot.
  * Pure SVG + CSS animation, so it stays crisp at any size.
  */
-export default function ProjectArt({ kind, tint }: { kind: "pcb" | "energy"; tint: string }) {
+export default function ProjectArt({ kind, tint }: { kind: "pcb" | "energy" | "hexapod"; tint: string }) {
+  if (kind === "hexapod") return <Hexapod tint={tint} />;
   return kind === "pcb" ? <Pcb tint={tint} /> : <Energy tint={tint} />;
+}
+
+/** A hexagonal robot-body board: one controller, a servo connector at each of the six legs. */
+function Hexapod({ tint }: { tint: string }) {
+  const cx = 540;
+  const cy = 330;
+  const legs = Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2 + Math.PI / 6;
+    return { x: cx + Math.cos(a) * 225, y: cy + Math.sin(a) * 225, a };
+  });
+  const hex = Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2;
+    return `${(cx + Math.cos(a) * 270).toFixed(1)},${(cy + Math.sin(a) * 270).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <svg viewBox="0 0 1080 680" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="img" aria-label="Illustration of a hexagonal robot controller board with a servo connector for each of the six legs.">
+      <defs>
+        <pattern id="hex-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" fill="#f2efe9" opacity="0.07" />
+        </pattern>
+        <radialGradient id="hex-glow" cx="50%" cy="48%" r="55%">
+          <stop offset="0" stopColor={tint} stopOpacity="0.22" />
+          <stop offset="1" stopColor={tint} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="1080" height="680" fill="#0b0f14" />
+      <rect width="1080" height="680" fill="url(#hex-grid)" />
+      <rect width="1080" height="680" fill="url(#hex-glow)" />
+      <polygon points={hex} fill="#10151b" stroke={tint} strokeOpacity="0.35" strokeWidth="2" strokeLinejoin="round" />
+      {legs.map((l, i) => {
+        const d = `M${cx} ${cy} L${(cx + (l.x - cx) * 0.45).toFixed(1)} ${(cy + (l.y - cy) * 0.45).toFixed(1)} L${l.x.toFixed(1)} ${l.y.toFixed(1)}`;
+        return (
+          <g key={i}>
+            <path d={d} fill="none" stroke={tint} strokeOpacity="0.22" strokeWidth="6" strokeLinecap="round" />
+            <path
+              d={d}
+              fill="none"
+              stroke={tint}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeDasharray="30 400"
+              className="animate-[trace_3.6s_linear_infinite]"
+              style={{ animationDelay: `${i * 0.5}s` }}
+            />
+          </g>
+        );
+      })}
+      {legs.map((l, i) => (
+        <g key={`s${i}`} transform={`translate(${l.x.toFixed(1)} ${l.y.toFixed(1)}) rotate(${((l.a * 180) / Math.PI + 90).toFixed(1)})`}>
+          <rect x="-34" y="-16" width="68" height="32" rx="6" fill="#141416" stroke="#f2efe9" strokeOpacity="0.2" />
+          {[-20, 0, 20].map((x) => (
+            <circle key={x} cx={x} cy="0" r="6" fill={tint} fillOpacity="0.65" />
+          ))}
+          <text x="0" y="40" textAnchor="middle" fill="#f2efe9" fillOpacity="0.5" fontFamily="monospace" fontSize="13" letterSpacing="2">
+            L{i + 1}
+          </text>
+        </g>
+      ))}
+      <rect x={cx - 70} y={cy - 70} width="140" height="140" rx="12" fill="#141416" stroke="#f2efe9" strokeOpacity="0.2" />
+      {Array.from({ length: 6 }).map((_, i) => (
+        <g key={`p${i}`}>
+          <rect x={cx - 82} y={cy - 52 + i * 20} width="12" height="7" rx="2" fill={tint} fillOpacity="0.6" />
+          <rect x={cx + 70} y={cy - 52 + i * 20} width="12" height="7" rx="2" fill={tint} fillOpacity="0.6" />
+        </g>
+      ))}
+      <text x={cx} y={cy + 7} textAnchor="middle" fill="#f2efe9" fillOpacity="0.75" fontFamily="monospace" fontSize="18" letterSpacing="3">
+        MCU
+      </text>
+      <circle cx={cx + 48} cy={cy - 48} r="5" fill={tint} className="animate-[blink_2.4s_ease-in-out_infinite]" />
+      <text x="90" y="640" fill="#f2efe9" fillOpacity="0.3" fontFamily="monospace" fontSize="12" letterSpacing="3">
+        HEXAPOD · CONTROL BOARD
+      </text>
+    </svg>
+  );
 }
 
 function Pcb({ tint }: { tint: string }) {

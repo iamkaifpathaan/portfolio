@@ -46,7 +46,7 @@ export default function AboutPage() {
               className="block text-[clamp(1.6rem,2.8vw,2.4rem)] leading-[1.15] tracking-[-0.025em]"
             />
             {[
-              "I’m studying Electronics & Communication Engineering at Galgotias College, and I spend most of my time building. On the hardware side that means KiCad schematics and multi-layer PCBs, ESP32 firmware and mains-safe designs like the Smart Switch I’m developing now.",
+              "I’m studying Electronics & Communication Engineering at Galgotias College, and I spend most of my time building. On the hardware side that means KiCad schematics and PCBs, from single-layer aluminium LED boards for clients to the controller for my hexapod robot, ESP32 firmware and mains-safe designs like the Smart Switch I’m developing now.",
               "On the software side I founded Pabloch Tech, an independent studio that designs and hand-builds websites, online stores and digital products. Under it I built Renewal Tracker — a Windows and Mac app with its own API, reminder emails and website — and Electronica, a free electronics school in 30-second reels, made by a Python engine I wrote.",
               "Today I’m also an L1 QA Engineer at OPPO, where I test releases and devices before they reach people. Being on both sides — building and breaking — has made me a more careful engineer.",
             ].map((t, i) => (

@@ -25,7 +25,7 @@ export type Project = {
   tint: string;
   cover?: Img;
   /** Generated artwork used when there is no screenshot (hardware builds). */
-  art?: "pcb" | "energy";
+  art?: "pcb" | "energy" | "hexapod";
   gallery: Img[];
   phone?: Img;
   reels?: boolean;
@@ -78,7 +78,7 @@ export const disciplines = [
 
 export const stats = [
   { value: 98, suffix: "", label: "Electronics reels published" },
-  { value: 9, suffix: "", label: "Websites & apps built" },
+  { value: 10, suffix: "", label: "Websites & apps built" },
   { value: 20, suffix: "", label: "Course series running" },
   { value: 3, suffix: "", label: "Companies worked with" },
 ];
@@ -87,7 +87,7 @@ export const services = [
   {
     no: "01",
     title: "Hardware & Embedded",
-    body: "Schematics and multi-layer PCBs in KiCad, ESP32 and Arduino firmware, mains-safe isolation — from breadboard to a board you can install.",
+    body: "Schematics and PCBs in KiCad, from single-layer aluminium LED boards to multi-layer controllers, plus ESP32 and Arduino firmware — from breadboard to a board you can order.",
     items: ["KiCad", "ESP32", "Embedded C", "AC-DC isolation"],
   },
   {
@@ -180,8 +180,66 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    slug: "renewal-tracker",
+    slug: "amrit-global-studies",
     index: "02",
+    title: "Amrit Global Studies",
+    kicker: "A website and student portal for a civil services coaching institute.",
+    summary:
+      "Free classes that play on the site, Google sign-in, a timed quiz every day, a student newspaper and a one-form Mains admission — with an admin panel behind all of it. Built through Pabloch Tech and live on agsclasses.in.",
+    year: "2026",
+    role: "Design · Full-stack · Launch",
+    type: "Client project",
+    status: "Live in production",
+    categories: ["Web"],
+    tint: "#e3b341",
+    cover: img(
+      "/work/ags-videos-1920.webp",
+      1920,
+      1200,
+      "Amrit Global Studies Videos page: “Watch free classes” over a wall of class thumbnails, with a class ready to play.",
+    ),
+    phone: img("/work/ags-mobile-780.webp", 780, 1688, "The Amrit Global Studies Videos page on a phone, with the Class login button."),
+    gallery: [
+      img("/work/ags-courses-1920.webp", 1920, 1200, "Courses page: “Find your course” and the APPSCCE Mains 2026 courses, with the early-bird offer."),
+      img("/work/ags-times-1920.webp", 1920, 573, "The AGS Times: a newspaper-style blog written by students and checked by the institute."),
+    ],
+    links: [{ label: "agsclasses.in", href: "https://agsclasses.in" }],
+    stack: ["Astro", "TypeScript", "Preact", "Cloudflare Workers", "D1 + R2", "Google sign-in", "Playwright"],
+    highlights: [
+      { value: "40", label: "Free video lessons" },
+      { value: "200", label: "Daily quizzes loaded" },
+      { value: "3", label: "Roles: student, writer, admin" },
+      { value: "Live", label: "On agsclasses.in" },
+    ],
+    sections: [
+      {
+        title: "An aspirant’s desk",
+        body: [
+          "Amrit Global Studies prepares students for the Arunachal Pradesh civil services exam. They wanted something that did not look like every other coaching site, so the design borrows from an aspirant’s desk: newsprint paper, ink navy, highlighter strokes, an examiner’s red pen and rubber stamps.",
+          "Free classes sit in a “lecture hall”: series pages, a watch page for every lesson, the next class lined up when one ends, and progress remembered on the student’s own device. Nothing loads from YouTube until the student presses play.",
+        ],
+      },
+      {
+        title: "A portal, not just a website",
+        body: [
+          "Students sign in with Google or a one-time email code. They take timed daily quizzes with negative marking and a leaderboard, write posts for The AGS Times, comment, and apply for Mains courses through one short admission form.",
+          "Behind it is an admin panel for courses, videos, quizzes uploaded from a spreadsheet, blog reviews, admissions and leads, with email alerts for anything new. Every change went through type checks, unit tests and browser tests on desktop and phones before it went live.",
+        ],
+      },
+    ],
+    features: [
+      "Google & email-code sign-in",
+      "Lecture hall with 40 free classes",
+      "Timed quizzes with leaderboards",
+      "Student newspaper blog",
+      "Admission form & leads inbox",
+      "Admin panel",
+    ],
+    featured: true,
+  },
+  {
+    slug: "renewal-tracker",
+    index: "03",
     title: "Renewal Tracker",
     kicker: "A calm desktop app that remembers every renewal, so you don’t have to.",
     summary:
@@ -256,7 +314,7 @@ export const projects: Project[] = [
   },
   {
     slug: "royal-compass-travels",
-    index: "03",
+    index: "04",
     title: "Royal Compass Travels",
     kicker: "A cinematic, compass-led website for a luxury travel planner.",
     summary:
@@ -321,7 +379,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pabloch-tech",
-    index: "04",
+    index: "05",
     title: "Pabloch Tech",
     kicker: "My independent studio for websites, online stores and digital products.",
     summary:
@@ -344,7 +402,7 @@ export const projects: Project[] = [
     stack: ["TypeScript", "esbuild", "Static generation", "AVIF / WebP", "Web3Forms", "Hostinger"],
     highlights: [
       { value: "0", label: "Runtime dependencies" },
-      { value: "7", label: "Builds in the work index" },
+      { value: "8", label: "Builds in the work index" },
       { value: "$21+", label: "Motion graphics from" },
       { value: "24h", label: "Reply time" },
     ],
@@ -375,7 +433,7 @@ export const projects: Project[] = [
   },
   {
     slug: "al-abuzer-perfumes",
-    index: "05",
+    index: "06",
     title: "Al-Abuzer Perfumes",
     kicker: "A complete online store for a perfume house, live in production.",
     summary:
@@ -422,7 +480,7 @@ export const projects: Project[] = [
   },
   {
     slug: "motion-graphics",
-    index: "06",
+    index: "07",
     title: "Motion Graphics",
     kicker: "Code-driven motion graphics — every frame drawn, every sound synthesised.",
     summary:
@@ -468,7 +526,7 @@ export const projects: Project[] = [
   },
   {
     slug: "local-business-previews",
-    index: "07",
+    index: "08",
     title: "Local Business Previews",
     kicker: "Three spec websites for real US and UK businesses, built on my own time.",
     summary:
@@ -511,8 +569,83 @@ export const projects: Project[] = [
     featured: false,
   },
   {
+    slug: "pattern-led-board",
+    index: "09",
+    title: "Pattern LED Board",
+    kicker: "A round, single-layer lighting board with 60 LEDs and changing light patterns.",
+    summary:
+      "A client board: a white centre cluster and a four-colour ring, switched through patterns by one small chip. The LED and hole positions had to match the client’s existing board, so it is all routed on one layer of aluminium PCB.",
+    year: "2026",
+    role: "Schematic & PCB design",
+    type: "Client project",
+    status: "Delivered · ready to manufacture",
+    categories: ["Hardware"],
+    tint: "#d9a646",
+    cover: img(
+      "/work/pcb-led-ring-1920.webp",
+      1920,
+      1200,
+      "Top copper of a round single-layer LED board: white LEDs on spokes around a centre hub, and an outer ring in white, red, green and blue sectors.",
+    ),
+    gallery: [],
+    links: [{ label: "PCB design at Pabloch Tech", href: "https://projects.pablochtech.com/services/#pcb-design" }],
+    stack: ["KiCad", "Single-layer aluminium PCB", "SMD LEDs", "Gerber & drill", "BOM & pick-and-place"],
+    highlights: [
+      { value: "60", label: "LEDs" },
+      { value: "1", label: "Copper layer" },
+      { value: "132.9", label: "mm across" },
+      { value: "4", label: "Ring colours" },
+    ],
+    sections: [
+      {
+        title: "Fixed positions, one layer",
+        body: [
+          "The board had to drop into the client’s existing lamp, so every LED, mounting hole and wire pad sits exactly where the old board had them. Aluminium boards are single-sided, so all the routing — supply, centre strings and four colour returns — had to fit on one layer with no jumpers.",
+          "I drew the circuit, routed the board, ran the design checks and handed over the full set of manufacturing files: Gerbers, drill, bill of materials and pick-and-place, ready for an assembly house.",
+        ],
+      },
+    ],
+    features: ["Single-layer routing", "60 LED positions kept", "Pattern control chip", "Design-rule checked", "Assembly-ready files"],
+    note: "Client work, shown without the client’s name or the full circuit.",
+    featured: false,
+  },
+  {
+    slug: "hexapod-controller",
+    index: "10",
+    title: "Hexapod Control Board",
+    kicker: "The main board for a six-legged walking robot.",
+    summary:
+      "One board on the robot’s body: a microcontroller, a connector for every leg servo and the power wiring for all of them.",
+    year: "2026",
+    role: "PCB design",
+    type: "Own project",
+    status: "Ongoing",
+    categories: ["Hardware"],
+    tint: "#60a5fa",
+    art: "hexapod",
+    gallery: [],
+    links: [],
+    stack: ["KiCad", "Microcontroller", "Servo control", "Robotics"],
+    highlights: [
+      { value: "6", label: "Legs" },
+      { value: "1", label: "Main board" },
+      { value: "PCB", label: "Custom layout" },
+      { value: "2026", label: "Designed" },
+    ],
+    sections: [
+      {
+        title: "One board, six legs",
+        body: [
+          "A hexapod has a lot of servos to drive and a lot of current to feed them. Instead of a nest of jumper wires, the controller, the servo connectors and the power wiring all sit on one board I laid out to fit the robot’s body.",
+        ],
+      },
+    ],
+    features: ["Multi-servo control", "Power wiring on the board", "Fits the robot body"],
+    featured: false,
+  },
+  {
     slug: "smart-switch",
-    index: "08",
+    index: "11",
     title: "Smart Switch",
     kicker: "A 4-channel ESP32 controller that installs behind an existing switchboard.",
     summary:
@@ -547,7 +680,7 @@ export const projects: Project[] = [
   },
   {
     slug: "footstep-power",
-    index: "09",
+    index: "12",
     title: "Footstep Power Generation",
     kicker: "Turning footsteps into stored electricity, and measuring every one.",
     summary:
@@ -601,12 +734,6 @@ export const lab = [
     href: "https://www.tinkercad.com/things/0ghuvIkiMWi-logic-power-supply?sharecode=oa8w32qSiaAXm2QzXErjNUC_SaZ25HqGpJAVFvnrZbY",
   },
   {
-    title: "Hexapod",
-    note: "A six-legged robot — multi-actuator control and embedded coordination.",
-    tag: "Robotics · Ongoing",
-    href: null,
-  },
-  {
     title: "PabloCommerce",
     note: "Commerce platform architecture: scalable backend services and a modern frontend.",
     tag: "Platform · Ongoing",
@@ -646,8 +773,8 @@ export const experience = [
     period: "2026 — Now",
     location: "Remote · US & UK clients",
     current: true,
-    body: "Running my own studio: websites and online stores for businesses, our own products (Renewal Tracker, Electronica) and code-driven motion graphics.",
-    tags: ["Product", "Full-stack", "Design", "Motion"],
+    body: "Running my own studio: websites, online stores and student portals for businesses, PCB design for clients, our own products (Renewal Tracker, Electronica) and code-driven motion graphics.",
+    tags: ["Product", "Full-stack", "PCB design", "Motion"],
   },
   {
     company: "Kantar × NeoResearch",
